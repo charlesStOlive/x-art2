@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Poppins:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
+@import '../shared/shared-utilities.css';
 
 @plugin '@tailwindcss/typography';
 
@@ -24,6 +25,7 @@
 
 /* Configuration des sources pour Tailwind */
 @source '../../../resources/views/layouts/front.blade.php';
+@source '../../../resources/views/layouts/front.blade.php';
 @source '../../../resources/views/front/**/*';
 @source '../../../resources/views/components/**/*';
 @source '../../../app/Filament/Resources/Pages/Schemas/PageForm.php';
@@ -33,76 +35,76 @@
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Caveat', cursive;
   /* color-schema-console-generated-start */
-  --color-primary-50: #ECF1F8;
-  --color-primary-100: #DAE3F1;
-  --color-primary-200: #B5C6E3;
-  --color-primary-300: #8FAAD6;
-  --color-primary-400: #6A8DC8;
+  --color-primary-50: #ecf1f8;
+  --color-primary-100: #dae3f1;
+  --color-primary-200: #b5c7e3;
+  --color-primary-300: #8faad6;
+  --color-primary-400: #6a8ec8;
   --color-primary-500: #436EB5;
-  --color-primary-600: #375A95;
+  --color-primary-600: #375b95;
   --color-primary-700: #294470;
-  --color-primary-800: #1C2D4A;
-  --color-primary-900: #0E1725;
-  --color-secondary-50: #EAF6FB;
-  --color-secondary-100: #D4EEF7;
-  --color-secondary-200: #A9DCEF;
-  --color-secondary-300: #7ECBE7;
-  --color-secondary-400: #54B9DE;
+  --color-primary-800: #1c2e4a;
+  --color-primary-900: #0e1725;
+  --color-secondary-50: #eaf6fb;
+  --color-secondary-100: #d4eef7;
+  --color-secondary-200: #a9dcef;
+  --color-secondary-300: #7ecbe7;
+  --color-secondary-400: #54b9de;
   --color-secondary-500: #51B8DE;
-  --color-secondary-600: #2186AB;
+  --color-secondary-600: #2186ab;
   --color-secondary-700: #186581;
   --color-secondary-800: #104356;
-  --color-secondary-900: #08222B;
-  --color-tertiary-50: #EEEFF7;
-  --color-tertiary-100: #DCDEEF;
-  --color-tertiary-200: #BABDDE;
-  --color-tertiary-300: #979CCE;
-  --color-tertiary-400: #757BBD;
+  --color-secondary-900: #08222b;
+  --color-tertiary-50: #eeeff7;
+  --color-tertiary-100: #dddeee;
+  --color-tertiary-200: #babdde;
+  --color-tertiary-300: #989ccd;
+  --color-tertiary-400: #757bbd;
   --color-tertiary-500: #A5A9D4;
-  --color-tertiary-600: #42488A;
-  --color-tertiary-700: #313668;
+  --color-tertiary-600: #42488a;
+  --color-tertiary-700: #323667;
   --color-tertiary-800: #212445;
-  --color-tertiary-900: #101223;
-  --color-success-50: #E8FDF6;
-  --color-success-100: #D0FBED;
-  --color-success-200: #A1F7DA;
-  --color-success-300: #72F3C8;
-  --color-success-400: #43EFB6;
-  --color-success-500: #10B981;
-  --color-success-600: #10BC83;
-  --color-success-700: #0C8D62;
-  --color-success-800: #085E41;
-  --color-success-900: #042F21;
-  --color-error-50: #FDE8E8;
-  --color-error-100: #FBD0D0;
-  --color-error-200: #F7A1A1;
-  --color-error-300: #F37272;
-  --color-error-400: #EF4343;
-  --color-error-500: #EF4444;
-  --color-error-600: #BC1010;
-  --color-error-700: #8D0C0C;
-  --color-error-800: #5E0808;
-  --color-error-900: #2F0404;
-  --color-warning-50: #FEF5E7;
-  --color-warning-100: #FDECCE;
-  --color-warning-200: #FBD89D;
-  --color-warning-300: #F9C56C;
-  --color-warning-400: #F7B13B;
-  --color-warning-500: #F59E0B;
-  --color-warning-600: #C47E08;
-  --color-warning-700: #935F06;
-  --color-warning-800: #623F04;
-  --color-warning-900: #312002;
-  --color-info-50: #E7EFFE;
-  --color-info-100: #CEE0FD;
-  --color-info-200: #9DC1FB;
-  --color-info-300: #6DA2F8;
-  --color-info-400: #3C83F6;
-  --color-info-500: #3B82F6;
-  --color-info-600: #0950C3;
-  --color-info-700: #073C92;
-  --color-info-800: #042862;
-  --color-info-900: #021431;
+  --color-tertiary-900: #111222;
+  --color-success-50: #edf7ed;
+  --color-success-100: #dbf0db;
+  --color-success-200: #b7e1b7;
+  --color-success-300: #93d293;
+  --color-success-400: #6fc36f;
+  --color-success-500: #3b8d3b;
+  --color-success-600: #3c903c;
+  --color-success-700: #2d6c2d;
+  --color-success-800: #1e481e;
+  --color-success-900: #0f240f;
+  --color-error-50: #f8eded;
+  --color-error-100: #f1dada;
+  --color-error-200: #e3b5b5;
+  --color-error-300: #d59090;
+  --color-error-400: #c76b6b;
+  --color-error-500: #6d2929;
+  --color-error-600: #943838;
+  --color-error-700: #6f2a2a;
+  --color-error-800: #4a1c1c;
+  --color-error-900: #250e0e;
+  --color-warning-50: #f9f2ec;
+  --color-warning-100: #f2e6d9;
+  --color-warning-200: #e6ccb3;
+  --color-warning-300: #d9b38c;
+  --color-warning-400: #cc9966;
+  --color-warning-500: #996633;
+  --color-warning-600: #996633;
+  --color-warning-700: #734d26;
+  --color-warning-800: #4d331a;
+  --color-warning-900: #261a0d;
+  --color-info-50: #edf2f7;
+  --color-info-100: #dbe6f0;
+  --color-info-200: #b8cce0;
+  --color-info-300: #94b3d1;
+  --color-info-400: #7099c2;
+  --color-info-500: #43709d;
+  --color-info-600: #3d668f;
+  --color-info-700: #2e4d6b;
+  --color-info-800: #1f3347;
+  --color-info-900: #0f1a24;
   /* color-schema-console-generated-end */
 }
 
@@ -115,11 +117,49 @@ body {
     font-family: var(--font-sans);
 }
 
+
+/* Les utilitaires communes sont maintenant dans shared-utilities.css */
+
 /* Custom utilities spécifiques au front avec Tailwind */
 @layer utilities {
     /* Classe utilitaire pour utiliser la font heading */
     .font-heading {
         font-family: var(--font-heading);
+    }
+    
+    /* Playwrite CU font classes */
+    .playwrite-cu {
+        font-family: "Playwrite CU", cursive;
+        font-optical-sizing: auto;
+        font-style: normal;
+    }
+    
+    .playwrite-cu-100 {
+        font-family: "Playwrite CU", cursive;
+        font-optical-sizing: auto;
+        font-weight: 100;
+        font-style: normal;
+    }
+    
+    .playwrite-cu-200 {
+        font-family: "Playwrite CU", cursive;
+        font-optical-sizing: auto;
+        font-weight: 200;
+        font-style: normal;
+    }
+    
+    .playwrite-cu-300 {
+        font-family: "Playwrite CU", cursive;
+        font-optical-sizing: auto;
+        font-weight: 300;
+        font-style: normal;
+    }
+    
+    .playwrite-cu-400 {
+        font-family: "Playwrite CU", cursive;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
     }
     
     /* Classes pour les boutons */
@@ -159,7 +199,10 @@ body {
         opacity: 1;
         transform: translateX(0);
     }
+    
 }
+
+
 
 /* Configuration automatique pour prose - les titres utilisent Comfortaa par défaut */
 .prose {
@@ -167,12 +210,12 @@ body {
 }
 
 .form-input-art {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.75rem;
-    transition: all 0.3s ease;
-}
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+    }
     
 .form-input-art:focus {
     outline: none;

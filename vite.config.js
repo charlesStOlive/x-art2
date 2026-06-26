@@ -10,7 +10,7 @@ export default defineConfig({
                 'resources/css/filament/admin/filament.css',
                 //
                 'resources/css/front/front.css',
-                // 'resources/js/front/front.js',
+                'resources/js/front/front.js',
             ],
             refresh: true,
             fonts: [

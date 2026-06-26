@@ -5,6 +5,10 @@
 @source '../../../../resources/views/filament';
 @source '../../../../resources/views/livewire';
 
+@source "../../../../vendor/charlesstolive/filament-static-pages/resources/views/**/*.blade.php";
+
+@import "../../filament-static-pages.css";
+
 
 :root {
     /* COLORS:START */
