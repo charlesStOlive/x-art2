@@ -10,6 +10,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -18,6 +19,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use CharlesStOlive\FilamentStaticPages\FilamentStaticPagesPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -28,9 +30,18 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->plugin(FilamentStaticPagesPlugin::make())
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => '#436EB5',
+                'secondary' => '#51B8DE',
+                'success' => '#10B981',
+                'error' => '#EF4444',
+                'warning' => '#F59E0B',
+                'info' => '#3B82F6',
             ])
+            ->font('Inter')
+            ->brandName('X-Artfil Admin')
+            ->maxContentWidth(Width::Full)
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
