@@ -4,6 +4,10 @@ import { bunny } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+    // publicDir: 'public',
+    // build: {
+    //     copyPublicDir: false,
+    // },
     plugins: [
         laravel({
             input: [
@@ -11,6 +15,10 @@ export default defineConfig({
                 //
                 'resources/css/front/front.css',
                 'resources/js/front/front.js',
+            ],
+            assets: [
+                'resources/images/**',
+                'resources/fonts/**',
             ],
             refresh: true,
             fonts: [

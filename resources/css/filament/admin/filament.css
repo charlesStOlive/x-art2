@@ -4,9 +4,16 @@
 @source '../../../../app/Livewire';
 @source '../../../../resources/views/filament';
 @source '../../../../resources/views/livewire';
+@source '../../../../resources/views/components/**/*';
+@source '../../../../resources/views/partials/**/*';
+@source '../../../../resources/views/components/**/*';
+@source '../../../../app/Filament/StaticPages/Blocks/**/*';
+@source '../../../../app/Filament/StaticPages/SubBlocks/**/*';
 
 @source "../../../../vendor/charlesstolive/filament-static-pages/resources/views/**/*.blade.php";
 
+
+@import '../../shared/shared-utilities.css';
 @import "../../filament-static-pages.css";
 
 
@@ -88,7 +95,7 @@
 /* ===== HOOKS CSS POUR LA ZONE MAIN - PATTERN TOPOGRAPHY SVG ===== */
 .fi-main {
     /* Pattern topography avec fond adaptatif en light mode */
-    background-image: url('../../../images/topography.svg');
+    background-image: url('../../../images/bo/topography.svg');
     background-repeat: repeat;
     background-size: 304px 304px;
     background-attachment: local;
@@ -97,7 +104,7 @@
 /* Mode sombre pour fi-main avec filtre */
 .fi-main:where(.dark, .dark *) {
     /* Fond sombre avec le même pattern mais inversé */
-    background-image: url('../../../images/topography.svg');
+    background-image: url('../../../images/bo/topography.svg');
     background-repeat: repeat;
     background-size: 304px 304px;
     background-attachment: fixed;

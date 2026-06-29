@@ -25,10 +25,17 @@
 
 /* Configuration des sources pour Tailwind */
 @source '../../../resources/views/layouts/front.blade.php';
-@source '../../../resources/views/layouts/front.blade.php';
-@source '../../../resources/views/front/**/*';
+@source '../../../resources/views/front*';
 @source '../../../resources/views/components/**/*';
 @source '../../../app/Filament/Resources/Pages/Schemas/PageForm.php';
+/* Classes dynamiques (gradients, masks, couleurs) générées par les blocs */
+@source '../../../app/Filament/StaticPages/Blocks/**/*';
+@source '../../../app/Filament/StaticPages/SubBlocks/**/*';
+/* Vues du package filament-static-pages (livewire static-page) */
+@source '../../../vendor/charlesstolive/filament-static-pages/resources/views/**/*.blade.php';
+/* 
+CSS publié par filament-static-pages:install (utilitaires front : brush, mask, btn-base…)
+@import '../filament-static-pages.css'; */
 
 /* Configuration des fonts avec Tailwind v4 */
 @theme {
