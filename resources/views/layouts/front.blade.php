@@ -31,6 +31,11 @@
         {{ $slot }}
     </main>
 
+    <!-- Contact Form (conditionnel) -->
+    @if (isset($hasForm) && $hasForm)
+        @include('partials.blockform')
+    @endif
+
     @include('partials.footer')
 
     @stack('scripts')

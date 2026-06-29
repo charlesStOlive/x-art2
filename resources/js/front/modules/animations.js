@@ -1,13 +1,29 @@
-import { throttle } from '../utils'
-
 const ANIMATION_CLASSES = [
     'fade-in-up',
     'fade-in-left',
     'fade-in-right',
 ]
 
+function throttle(callback, limit = 100) {
+    let waiting = false
+
+    return (...args) => {
+        if (waiting) {
+            return
+        }
+
+        callback(...args)
+
+        waiting = true
+
+        setTimeout(() => {
+            waiting = false
+        }, limit)
+    }
+}
+
 function debugAnimations(...args) {
-    if (window.frontDebugAnimations === true) {
+    if (window.frontDebugAnimations === true || localStorage.getItem('frontDebugAnimations') === '1') {
         console.log('[front animations]', ...args)
     }
 }
@@ -55,7 +71,10 @@ export function createAnimations() {
         },
 
         observe(elements, options = {}) {
-            const items = normalizeElements(elements)
+            const items = normalizeElements(elements).filter((element) => {
+                return !element.classList.contains('visible')
+                    && element.dataset.animationObserved !== 'true'
+            })
 
             debugAnimations('observe', {
                 count: items.length,
@@ -100,6 +119,7 @@ export function createAnimations() {
 
                     setTimeout(() => {
                         element.classList.add('visible')
+
                         delete element.dataset.animationProcessing
 
                         debugAnimations('visible added', element)
@@ -113,6 +133,7 @@ export function createAnimations() {
             })
 
             items.forEach((element) => {
+                element.dataset.animationObserved = 'true'
                 observer.observe(element)
             })
 
@@ -124,8 +145,10 @@ export function createAnimations() {
         },
 
         observeNew(root = document) {
-            const elements = [...getAnimatedElements(root)]
-                .filter(element => !element.classList.contains('visible'))
+            const elements = [...getAnimatedElements(root)].filter((element) => {
+                return !element.classList.contains('visible')
+                    && element.dataset.animationObserved !== 'true'
+            })
 
             debugAnimations('observeNew', {
                 count: elements.length,

@@ -1,7 +1,6 @@
 import { createAnimations } from './modules/animations'
 import { createFrontApp } from './core/FrontApp'
 import { registerCoreComponents } from './alpine/registerCoreComponents'
-import { registerContactForm } from './modules/forms/contactForm'
 
 const services = {
     animations: createAnimations(),
@@ -19,12 +18,12 @@ function registerFrontAlpineComponents(Alpine) {
     Alpine.data('frontApp', () => createFrontApp(services))
 
     registerCoreComponents(Alpine)
-    registerContactForm(Alpine, services)
 }
 
 document.addEventListener('alpine:init', () => {
     debug('alpine:init received', {
         hasAlpine: !!window.Alpine,
+        hasLivewire: !!window.Livewire,
         previewMode: window.__previewMode === true,
     })
 
@@ -36,7 +35,27 @@ document.addEventListener('alpine:init', () => {
     registerFrontAlpineComponents(window.Alpine)
 })
 
-// Debug utile si Alpine n’est jamais chargé
+document.addEventListener('livewire:init', () => {
+    debug('livewire:init received', {
+        hasLivewire: !!window.Livewire,
+    })
+
+    if (!window.Livewire) {
+        return
+    }
+
+    window.Livewire.hook('commit', ({ succeed }) => {
+        succeed(() => {
+            queueMicrotask(() => {
+                debug('livewire commit succeeded: observe new animated elements')
+
+                services.animations.observeNew(document)
+            })
+        })
+    })
+})
+
+// Debug utile si Alpine n’est jamais chargé.
 window.addEventListener('DOMContentLoaded', () => {
     debug('DOMContentLoaded', {
         hasAlpine: !!window.Alpine,
