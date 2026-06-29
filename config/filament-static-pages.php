@@ -26,6 +26,42 @@ return [
         'view' => 'filament-static-pages::livewire.static-page',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Navigation front
+    |--------------------------------------------------------------------------
+    |
+    | Ces vues sont celles de l'application finale.
+    | Le plugin leur injectera :
+    | - $headerPages
+    | - $footerPages
+    | - $siteLogo
+    |
+    */
+    'navigation' => [
+        'enabled' => true,
+
+        'views' => [
+            'layouts.front',
+            'partials.header',
+            'partials.footer',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Settings de l'application hôte
+    |--------------------------------------------------------------------------
+    |
+    | Exemple dans l'app finale :
+    | 'class' => \App\Settings\AdminSettings::class,
+    |
+    */
+    'settings' => [
+        'class' => null,
+        'logo_key' => 'logo',
+    ],
+
     'filament' => [
         'register_resource' => true,
         'navigation_group' => 'CMS',
@@ -33,11 +69,13 @@ return [
         'navigation_icon' => 'heroicon-o-rectangle-stack',
     ],
 
+    // Populated by: php artisan filament-static-pages:install
     'blocks' => [
         HeroBlock::class,
         NewContentBlock::class,
     ],
 
+    // Populated by: php artisan filament-static-pages:install
     'sub_blocks' => [
         TextePhotoSubBlock::class,
         PhotoTexteSubBlock::class,

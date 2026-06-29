@@ -31,11 +31,11 @@ class FrontAppAnimations {
                         return;
                     }
                     entry.target.setAttribute('data-animation-processing', 'true');
-                    
+
                     // Vérifier si cet élément fait partie d'un groupe d'animation
                     const parent = entry.target.closest('.grid, .flex, .space-y-8, .space-y-6, .space-y-4');
                     const isPartOfGroup = parent && parent.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right').length > 1;
-                    
+
                     if (isPartOfGroup) {
                         // Si c'est un groupe, traiter tout le groupe ensemble
                         this.animateGroup(parent);
@@ -43,12 +43,12 @@ class FrontAppAnimations {
                         // Sinon, animer individuellement avec son délai
                         const customDelay = entry.target.getAttribute('data-animation-delay');
                         const delay = customDelay ? parseInt(customDelay) : 0;
-                        
+
                         setTimeout(() => {
                             entry.target.classList.add('visible');
                         }, delay);
                     }
-                    
+
                     // Une fois animé, on arrête d'observer cet élément
                     mainObserver.unobserve(entry.target);
                 }
@@ -79,7 +79,7 @@ class FrontAppAnimations {
                 const customDelay = sibling.getAttribute('data-animation-delay');
                 const cascadeDelay = index * 150;
                 const finalDelay = customDelay ? parseInt(customDelay) : cascadeDelay;
-                
+
                 setTimeout(() => {
                     sibling.classList.add('visible');
                     sibling.removeAttribute('data-animation-processing');
@@ -97,7 +97,7 @@ class FrontAppAnimations {
 
         const handleParallax = window.utils.throttle(() => {
             const scrolled = window.pageYOffset;
-            
+
             parallaxElements.forEach(element => {
                 const speed = parseFloat(element.dataset.parallax) || 0.5;
                 const yPos = -(scrolled * speed);
@@ -135,10 +135,10 @@ class FrontAppAnimations {
         const observer = new IntersectionObserver(callback, observerOptions);
 
         elements.forEach(el => observer.observe(el));
-        
+
         const observerId = `custom-${this.observers.size}`;
         this.observers.set(observerId, observer);
-        
+
         return observerId;
     }
 

@@ -68,8 +68,8 @@ class AdminSettingsPage extends SettingsPage
                         FileUpload::make('logo')
                             ->label('Logo')
                             ->image()
+                            ->disk('public')
                             ->directory('logos')
-                            ->visibility('public')
                             ->acceptedFileTypes(['image/png', 'image/jpg', 'image/jpeg', 'image/svg+xml'])
                             ->maxSize(2048),
 

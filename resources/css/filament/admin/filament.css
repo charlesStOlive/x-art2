@@ -13,10 +13,6 @@
 @source "../../../../vendor/charlesstolive/filament-static-pages/resources/views/**/*.blade.php";
 
 
-@import '../../shared/shared-utilities.css';
-@import "../../filament-static-pages.css";
-
-
 :root {
     /* COLORS:START */
     --color-primary-50: #ECF1F8;
