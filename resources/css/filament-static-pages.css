@@ -2,6 +2,8 @@
 
 /* Custom utilities spécifiques au front avec Tailwind */
 @layer utilities {
+
+    
     /* Classe utilitaire pour utiliser la font heading */
     .font-heading {
         font-family: var(--font-heading);
@@ -82,7 +84,9 @@
     
 }
 
-
+[data-animate] {
+    opacity: 0;
+}
 
 /* Configuration automatique pour prose - les titres utilisent Comfortaa par défaut */
 .prose {

@@ -58,7 +58,7 @@ return [
     |
     */
     'settings' => [
-        'class' => null,
+        'class' => \App\Settings\AdminSettings::class,
         'logo_key' => 'logo',
     ],
 

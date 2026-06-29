@@ -17,13 +17,13 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
     {{-- Adapte les chemins selon ta configuration Vite --}}
-    @vite(['resources/css/front/front.css', 'resources/js/front/front.js'])
+    @vite(['resources/css/front/front.css', 'resources/js/front/index.js'])
     @livewireStyles
 
     @stack('styles')
 </head>
 
-<body class="font-sans antialiased bg-white">
+<body class="font-sans antialiased bg-white" x-data="frontApp()">
 
     @include('partials.header')
 
