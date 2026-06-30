@@ -1,41 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Poppins:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
-@import '../shared/shared-utilities.css';
 
 @plugin '@tailwindcss/typography';
-
-/* Test explicite des classes - Safelist pour les couleurs primaire, secondaire et tertiaire */
-@source inline("bg-primary-300 bg-primary-500 bg-primary-700");
-@source inline("bg-secondary-300 bg-secondary-500 bg-secondary-700"); 
-@source inline("bg-tertiary-300 bg-tertiary-500 bg-tertiary-700");
-@source inline("text-primary-300 text-primary-500 text-primary-700");
-@source inline("text-secondary-300 text-secondary-500 text-secondary-700");
-@source inline("text-tertiary-300 text-tertiary-500 text-tertiary-700");
-@source inline("border-primary-300 border-primary-500 border-primary-700");
-@source inline("border-secondary-300 border-secondary-500 border-secondary-700");
-@source inline("border-tertiary-300 border-tertiary-500 border-tertiary-700");
-
-/* Variants hover, focus, active */
-@source inline("hover:bg-primary-300 hover:bg-primary-500 hover:bg-primary-700");
-@source inline("hover:bg-secondary-300 hover:bg-secondary-500 hover:bg-secondary-700");
-@source inline("hover:bg-tertiary-300 hover:bg-tertiary-500 hover:bg-tertiary-700");
-@source inline("focus:bg-primary-300 focus:bg-primary-500 focus:bg-primary-700");
-@source inline("focus:bg-secondary-300 focus:bg-secondary-500 focus:bg-secondary-700");  
-@source inline("focus:bg-tertiary-300 focus:bg-tertiary-500 focus:bg-tertiary-700");
-
-/* Configuration des sources pour Tailwind */
-@source '../../../resources/views/layouts/front.blade.php';
-@source '../../../resources/views/front*';
-@source '../../../resources/views/components/**/*';
-@source '../../../app/Filament/Resources/Pages/Schemas/PageForm.php';
-/* Classes dynamiques (gradients, masks, couleurs) générées par les blocs */
-@source '../../../app/Filament/StaticPages/Blocks/**/*';
-@source '../../../app/Filament/StaticPages/SubBlocks/**/*';
-/* Vues du package filament-static-pages (livewire static-page) */
-@source '../../../vendor/charlesstolive/filament-static-pages/resources/views/**/*.blade.php';
-/* 
-CSS publié par filament-static-pages:install (utilitaires front : brush, mask, btn-base…)
-@import '../filament-static-pages.css'; */
 
 /* Configuration des fonts avec Tailwind v4 */
 @theme {
@@ -124,6 +90,4 @@ body {
     font-family: var(--font-sans);
 }
 
-
-/*CSS publié par filament-static-pages:install (utilitaires front : brush, mask, btn-base…)*/
-@import '../filament-static-pages.css';
+@import './filament-static-pages.css';
